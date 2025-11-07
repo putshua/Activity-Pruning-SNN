@@ -1,6 +1,6 @@
 import torch
 from torch import nn
-from .layers import ConvBlock, BPTTLIF, BN
+from .layers import ConvBlock, ATLIF, BN
 from typing import Optional, Callable, Any, Dict
 
 
@@ -17,7 +17,7 @@ class BasicSEWBlock(nn.Module):
         downsample: Optional[nn.Module] = None,
         norm_layer: Callable[..., Any] = BN,
         norm_layer_kwargs: Dict = {},
-        activation: Callable[..., Any] = BPTTLIF,
+        activation: Callable[..., Any] = ATLIF,
         activation_kwargs: Dict = {},
     ) -> None:
         super(BasicSEWBlock, self).__init__()
@@ -59,7 +59,7 @@ class BottleneckSEWBlock(nn.Module):
         downsample: Optional[nn.Module] = None,
         norm_layer: Callable[..., Any] = BN,
         norm_layer_kwargs: Dict = {},
-        activation: Callable[..., Any] = BPTTLIF,
+        activation: Callable[..., Any] = ATLIF,
         activation_kwargs: Dict = {},
     ) -> None:
         super(BottleneckSEWBlock, self).__init__()

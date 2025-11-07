@@ -42,8 +42,8 @@ dvs_augment: false
 seed: 42
 epochs: 200
 T: 8
-eta: 0
-eta2: 0
+eta: 1e-3
+eta2: 1e-4
 model: "ResNet20"
 lr: 0.1
 lr_scheduler: cosine
@@ -53,11 +53,10 @@ warmup_epochs: 0
 optimizer: "sgd"
 weight_decay: 5e-4
 accumulation_steps: 1
-activation: "bptt"
 
 # Other options
 output_path: "./cifar10_logs/tmp"
-# resume: "./cifar10_logs/resnet20_bptt0.001_ar0.01/checkpoint_max_acc1.pth"
+# resume: "./cifar10_logs/"
 save_latest: false
 # test_only: true
 amp: true

@@ -1,5 +1,5 @@
 import os
-os.environ['CUDA_VISIBLE_DEVICES'] = '1'
+os.environ['CUDA_VISIBLE_DEVICES'] = '4'
 import yaml
 import random
 import logging
@@ -34,7 +34,6 @@ from timm.data import FastCollateMixup, create_loader
 from timm.loss import SoftTargetCrossEntropy
 from timm.optim import create_optimizer_v2
 from timm.scheduler import create_scheduler_v2
-from timm.models import create_model
 
 def parse_args():
     config_parser = argparse.ArgumentParser(description="Training Config", add_help=False)

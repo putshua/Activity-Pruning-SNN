@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 from spikingjelly.activation_based import layer
-from .submodules.layers import BPTTLIF, BN, ConvBlock
+from .submodules.layers import ATLIF, BN, ConvBlock
 from typing import Callable, Any, Dict
 
 __all__ = ['VGGSNN']
@@ -15,7 +15,7 @@ class VGGSNN(nn.Module):
         num_classes: int = 10,
         norm_layer: Callable[..., Any] = BN,
         norm_layer_kwargs: Dict = {},
-        activation: Callable[..., Any] = BPTTLIF,
+        activation: Callable[..., Any] = ATLIF,
         activation_kwargs: Dict = {},
     ):
         super(VGGSNN, self).__init__()

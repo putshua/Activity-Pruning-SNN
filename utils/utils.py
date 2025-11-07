@@ -13,7 +13,7 @@ from torch import Tensor, nn
 from math import nan
 from torch.utils.tensorboard.writer import SummaryWriter
 from spikingjelly.activation_based import layer
-from models.submodules.layers import BPTTLIF, BPTTLIFOne, VanillaLIF
+from models.submodules.layers import ATLIF
 
 def is_distributed():
     if not torch.distributed.is_available():
@@ -325,7 +325,7 @@ def is_absorbing(m):
     return isinstance(m, (nn.Conv2d, nn.Linear, nn.BatchNorm2d))
 
 def is_sn(m):
-    return isinstance(m, (BPTTLIF, BPTTLIFOne, VanillaLIF))
+    return isinstance(m, ATLIF)
 
 def search_and_absorb_threshold(model, prev_thre=1., next_thre=1.):
     model.eval()
@@ -413,7 +413,7 @@ def regularize_spike(model):
 def threshold_update(model, lr):
     for module in model.modules():
         if is_sn(module) and hasattr(module, "update_value"):
-            v = module.update_value.item()
+            v = module.update_value
             module.thresh.data = module.thresh.data + v*lr
             module.update_value = 0.
     return

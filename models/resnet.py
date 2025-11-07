@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 from spikingjelly.activation_based import layer
 from typing import Optional, Callable, List, Dict, Any
-from .submodules.layers import BPTTLIF, BN, ConvBlock
+from .submodules.layers import ATLIF, BN, ConvBlock
 from .submodules.blocks import BasicSEWBlock, BottleneckSEWBlock
 
 __all__ = [
@@ -23,7 +23,7 @@ class ResNet(nn.Module):
         zero_init_residual: bool = False,
         norm_layer: Callable[..., Any] = BN,
         norm_layer_kwargs: Dict = {},
-        activation: Callable[..., Any] = BPTTLIF,
+        activation: Callable[..., Any] = ATLIF,
         activation_kwargs: Dict = {},
     ):
         super(ResNet, self).__init__()
@@ -118,7 +118,7 @@ def sew_resnet19(
     num_classes: int = 10,
     norm_layer: Callable[..., Any] = BN,
     norm_layer_kwargs: Dict = {},
-    activation: Callable[..., Any] = BPTTLIF,
+    activation: Callable[..., Any] = ATLIF,
     activation_kwargs: Dict = {},
     **kwargs,
 ) -> ResNet:
@@ -143,7 +143,7 @@ def _resnet(
     num_classes: int = 1000,
     norm_layer: Callable[..., Any] = BN,
     norm_layer_kwargs: Dict = {},
-    activation: Callable[..., Any] = BPTTLIF,
+    activation: Callable[..., Any] = ATLIF,
     activation_kwargs: Dict = {},
     **kwargs,
 ) -> ResNet:
@@ -167,7 +167,7 @@ def _resnet_tiny(
     num_classes: int = 1000,
     norm_layer: Callable[..., Any] = BN,
     norm_layer_kwargs: Dict = {},
-    activation: Callable[..., Any] = BPTTLIF,
+    activation: Callable[..., Any] = ATLIF,
     activation_kwargs: Dict = {},
     **kwargs,
 ) -> ResNet:

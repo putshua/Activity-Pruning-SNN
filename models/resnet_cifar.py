@@ -1,6 +1,6 @@
 from matplotlib.pyplot import xlim
 import torch.nn as nn
-from .submodules.layers import BPTTLIF, BN, ConvBlock
+from .submodules.layers import ATLIF, BN, ConvBlock
 from .submodules.blocks import BasicSEWBlock, BottleneckSEWBlock
 from spikingjelly.activation_based import layer
 import torch
