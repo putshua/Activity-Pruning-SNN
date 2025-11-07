@@ -1,6 +1,6 @@
 # Dataset options
 dataset: "CIFAR10"
-data_path: "/home/butong/datasets/"
+data_path: "DATA_PATH"
 input_size: [3, 32, 32]
 batch_size: 128
 num_workers: 4

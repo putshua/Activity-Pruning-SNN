@@ -1,6 +1,6 @@
 # Dataset options
 dataset: "ImageNet100"
-data_path: "/home/data10T/data/eesxy/imagenet100/"
+data_path: "DATA_PATH"
 input_size: [3, 224, 224]
 batch_size: 128
 num_workers: 8
@@ -42,8 +42,8 @@ dvs_augment: false
 seed: 42
 epochs: 200
 T: 4
-eta: 2e-4
-eta2: 0.02
+eta: 1e-4
+eta2: 0.01
 model: "sew_resnet18"
 lr: 0.1
 lr_scheduler: cosine
@@ -56,7 +56,7 @@ accumulation_steps: 4
 activation: "bptt"
 
 # Other options
-output_path: "./imagenet100_logs/bptt2e-4_ar0.02_sgd"
+output_path: "./imagenet100_logs/tmp"
 # resume: "logs/bptt_1e-2/checkpoint_max_acc1.pth"
 save_latest: false
 # test_only: true
